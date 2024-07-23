@@ -284,6 +284,53 @@ class D(B, C):
 
 print(D.__mro__)  # (<class '__main__.D'>, <class '__main__.B'>, <class '__main__.C'>, <class '__main__.A'>, <class 'object'>)
 ```
+## from abc import ABC, abstractmethod (ABC)
+Cuando una clase hereda de ABC, se convierte en una clase abstracta. No se puede crear una instancia directa de esta clase, pero se puede heredar de ella.
+
+```python
+
+from abc import ABC, abstractmethod
+
+class Figura(ABC):
+    def __init__(self):
+        self.caracteristicas = ""
+        self.area = 0.0
+    
+    @abstractmethod
+    def calcular_area(self):
+        pass
+```
+### Métodos Abstractos:
+
+El decorador @abstractmethod se usa para indicar que un método debe ser implementado por cualquier subclase concreta.
+
+```python
+
+from abc import ABC, abstractmethod
+
+class Figura(ABC):
+    def __init__(self):
+        self.caracteristicas = ""
+        self.area = 0.0
+
+    @abstractmethod
+    def calcular_area(self):
+        pass
+```
+### Implementación en Subclases:
+
+Las subclases deben implementar los métodos abstractos definidos en la clase base. Si no lo hacen, también se considerarán abstractas y no se podrán instanciar.
+
+```python
+class Cuadrado(Figura):
+    def __init__(self):
+        super().__init__()
+        self.lado = 0.0
+
+    def calcular_area(self):
+        self.area = self.lado * self.lado
+```
+
 # Bibliografia
 https://docs.python.org/es/3.8/tutorial/classes.html<br>
 https://docs.python.org/es/3/tutorial/classes.html#method-objects<br>
@@ -293,3 +340,4 @@ https://ellibrodepython.com/herencia-en-python<br>
 https://www.guru99.com/es/polymorphism-in-python.html<br>
 https://docs.python.org/es/3/tutorial/classes.html#multiple-inheritance<br>
 https://docs.python.org/es/3/library/functions.html#staticmethod<br>
+https://docs.python.org/3/library/abc.html
